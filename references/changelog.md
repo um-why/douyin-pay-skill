@@ -1,5 +1,9 @@
 # 抖音按次付费 (Douyin Pay-per-Query) 更新日志
 
+## 1.0.1
+
+- SkillHub 发版：`SKILL.md` 补齐完整 **X402** 付费改造链路与明确支付请求示例（首次 `POST /skillpay/invoke` → HTTP 402 + `WeixinPay-Required`；付完同 Body + Header `X-Out-Trade-No` 重试；CLI `--out-trade-no` 映射），满足平台「升级为 Pay Skill」审核。
+
 ## 1.0.0
 
 - 五个命令：综合搜索、用户搜索、博主作品、作品详情、评论。每次 0.20 元（约 10–20 秒），微信支付后只够这一次；多步（如搜 10 条再查评论）需分别付费并先说明总价。无需 API Key / 登录 / `GUAIKEI_API_TOKEN`；已有 TOKEN 全量技能时不用本技能。

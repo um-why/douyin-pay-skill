@@ -7,7 +7,7 @@
   "task_id": "00000000-0000-4000-8000-000000000001",
   "request": {
     "skill_id": "douyin-pay",
-    "skill_version": "1.0.0",
+    "skill_version": "1.0.1",
     "action": "search",
     "keyword": "AI 教程",
     "sort_type": 1,

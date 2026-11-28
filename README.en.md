@@ -6,7 +6,7 @@
 
 **About this skill**: Pay-per-query public Douyin data. Keyword search for videos and image posts, account search, a creator's posts and follower counts, one post's detail, and comments. About **CNY 0.20 + 10–20 seconds** each. It does not log in, post, like, comment, or send DMs; it does not collect private messages, phone numbers, WeChat IDs, or other non-public contact data, and it must not invent them. Keywords: Douyin search, Douyin user search, Douyin comments, demand mining, lead generation, competitor research, pain points, views, post detail, creator posts, peer accounts, topic research, public opinion, pay per query, WeChat Pay, douyin search, douyin user search, douyin detail, douyin comments.
 
-**Version**: `1.0.0`. Changelog: `references/changelog.md` (Chinese). Needs Node.js 18+. Feedback: [Douyin live data tool](https://www.guaikei.com).
+**Version**: `1.0.1`. Changelog: `references/changelog.md` (Chinese). Needs Node.js 18+. Feedback: [Douyin live data tool](https://www.guaikei.com).
 
 Try one query first. For multi-step goals, say the total cost before running.
 
