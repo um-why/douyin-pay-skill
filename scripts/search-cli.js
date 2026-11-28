@@ -15,7 +15,7 @@ start({
     content_type: { kind: "int", flag: "--content", oneOf: [0, 1, 2] },
     limit: { kind: "int", flag: "--limit", min: 1, max: 30, planLimit: true },
   },
-  help: "node scripts/search-cli.js --keyword \"AI 教程\" [--sort 0|1|2] [--time 0|1|7|180] [--duration 0|1|2|3] [--content 0|1|2] [--limit 1-30] [--out-trade-no 单号]",
+  help: "node scripts/search-cli.js --keyword \"AI 教程\" [--sort 0|1|2] [--time 0|1|7|180] [--duration 0|1|2|3] [--content 0|1|2] [--limit 1-30] [--out-trade-no 单号] [--dry-run]",
   body(values) {
     const pick = (full, short, fallback) => {
       const chosen = values[short] != null && values[short] !== "" ? values[short] : values[full];

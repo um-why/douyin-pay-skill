@@ -1,32 +1,36 @@
 ---
 name: douyin-pay
-description: 抖音公开数据按次微信支付。关键词搜视频/图文、用户/达人搜索、博主作品、作品详情、评论。每次 0.20 元，付完只够这一次查询。触发：抖音搜索、搜用户、找达人、找对标账号、获客、线索、截流、高意向、评论、需求挖掘、痛点、作品详情、博主作品、播放量、选题、舆情、竞品。sec_uid、aweme_id、douyin search、douyin user search、douyin detail、douyin comments。已有 GUAIKEI_API_TOKEN 的全量抖音技能不要用本技能。小红书、快手、B站、微博、公众号不要用本技能。
+slug: douyin-pay
+displayName: 抖音公开数据按次查询
+description: "按次查询抖音公开数据：关键词搜视频/图文、找用户达人、拉博主作品、看作品详情与评论。适合没有 API TOKEN、只要偶发实时公开数据的用户；每次 0.20 元微信支付，无需注册登录、无需 API Key。触发场景：抖音数据分析、抖音数据采集、爆款选题、对标账号、评论区洞察、竞品监控、舆情监听；Douyin search、Douyin competitor analysis、social listening、pay per query。不要用于小红书、快手、B站、微博、公众号；已有 GUAIKEI_API_TOKEN 的全量抖音技能时不要用本技能。"
+description_en: "Pay-per-query public Douyin data: keyword search for videos/image posts, find creators, list a creator's posts, read one post's details or comments. For users without an API token who need occasional live public data; CNY 0.20 per query via WeChat Pay; no signup, login, or API key. Triggers: 抖音数据分析 / 抖音数据采集 / 爆款选题 / 对标账号 / 评论区洞察 / 竞品监控 / 舆情监听; Douyin search / Douyin competitor analysis / social listening / pay per query. Do not use for 小红书 / 快手 / B站 / 微博 / 公众号, or when a GUAIKEI_API_TOKEN full-access Douyin skill is already available."
 version: 1.0.0
+summary: 微信支付 0.2 元/次，查抖音公开数据，无需 API Key、无需注册登录
+requires:
+  - network
 metadata:
-  tags:
-    - "抖音搜索"
-    - "抖音用户搜索"
-    - "博主作品"
-    - "作品详情"
-    - "抖音评论"
-    - "对标账号"
-    - "选题"
-    - "获客"
-    - "按次付费"
-    - "douyin"
+  openclaw:
+    requires:
+      bins:
+        - node
+  security:
+    outbound_hosts:
+      - www.guaikei.com
+    https_only: true
+    no_api_key: true
 ---
 
 # 🚀 抖音关键词搜索、竞品分析与舆情监控工具（按次 0.2 元 / Douyin Pay-per-Query）
 
-公开数据只读。五个命令：综合搜索、用户搜索、博主作品、作品详情、评论。没有热榜。每次 0.20 元，付完只够这一次查询。
+公开数据只读。五个命令：综合搜索、用户搜索、博主作品、作品详情、评论。**不装本技能，模型无法凭空生成实时抖音公开数据**；每次查询 0.20 元 + 约 10–20 秒（含支付后取数），付完只够这一次。返回的是接口当次快照，时效性以接口为准。不登录、不发布、不点赞、不私信。不采集私信、手机号、微信号等非公开联系方式；结果里没有的字段不要编造。
 
 ## ⚡ 执行
 
-1. 用绝对路径：`node "<SKILL_ROOT>/scripts/<命令>.js"`。`<SKILL_ROOT>` 是含本文件的目录。
-2. 不需要 `GUAIKEI_API_TOKEN`。
-3. 跑任何命令之前，先做下方「微信支付能力检查」。不支持就不要执行命令，避免先下一笔付不了的单。
-4. 必填参数不齐，或关键词、链接、枚举、条数不合法，先追问（[ask.md](references/ask.md)）。这些会在付钱前返回 `INVALID_ARGS`。不要猜，也不要改成合法值后偷偷执行。
-5. 一次只跑一条命令，等它自己结束。支付完成后的那一次会在内部轮询，大约最多 12 次。未退出前不要再开一条相同命令。
+1. 用绝对路径：`node "<SKILL_ROOT>/scripts/<命令>.js"`。`<SKILL_ROOT>` 是含本文件的目录。需要 Node.js 18+。零 npm 依赖，无需 API Key，无需登录抖音，不需要 `GUAIKEI_API_TOKEN`。**唯一外联域名** `https://www.guaikei.com`（HTTPS）；支付与隐私见 [SECURITY.md](SECURITY.md)。
+2. 跑任何命令之前，先做下方「微信支付能力检查」。不支持就不要执行命令，避免先下一笔付不了的单。只想核对参数、不发起支付时，加 `--dry-run`；它只打印将发送的 `request`，不会下单。样例成功输出见 [examples/sample-output.json](examples/sample-output.json)，标注了「示例数据，非实时结果」。
+3. 常见问题与反模式见 [faq.md](references/faq.md)。
+4. 必填参数不齐，或关键词、链接、枚举、条数不合法，先追问（[ask.md](references/ask.md)）。这些会在付钱前返回 `INVALID_ARGS`。不要猜，也不要改成合法值后偷偷执行。作品命令只收主页链接、短链或 `MS4wLjA` 开头的 sec_uid；详情和评论只收视频、图文、短链或纯数字 aweme_id。整段分享文案可以，命令会先抽出链接再下单，抽出的结果就是这次的 `url`。
+5. 一次只跑一条命令，等它自己结束。对用户 upfront 说明：**一次查询 = 0.20 元 + 约 10–20 秒**。单次 HTTP 最多约 20 秒；付完后内部轮询最多 8 次、每次间隔 3 秒（约 24 秒，多数更快返回）。遇到 `PENDING`、超时或网络失败时，用同一 `--out-trade-no` 和相同参数再跑一次，不要新开一笔。未退出前不要再开一条相同命令。
 6. Windows 含空格或中文的参数用双引号。引号拆坏时用 `--json-args`。
 
 条数上限：综合搜索、用户搜索、作品最多 30；评论最多 50；详情只有一条。作品可以是 0，表示只看博主数据；其它命令至少 1 条。超过上限不要改成上限后偷偷执行，直接告诉用户到 https://www.guaikei.com 用手机号注册并开通 TOKEN。小数、负数和非法枚举同样不要改完自动再跑。
@@ -46,9 +50,13 @@ metadata:
 ### 📦 下单和取结果
 
 1. 第一次执行不要带 `--out-trade-no`。
-2. stdout 的 `status=payment_required` 不是失败。同时记下 `weixin_pay_required` 和 `out_trade_no`。把 `weixin_pay_required` 作为 paymentCode 交给 `weixinpay_pay`。
-3. **用户付完后必须再执行一次。** 业务参数与第一次完全一致，只多加 `--out-trade-no`（值为刚才的 `out_trade_no`）。命令会把它放进请求头 `X-Out-Trade-No`。不跑这一次，用户付了也拿不到内容。
-4. 成功后这次支付不能再用。下一次查询重新走第 1 步。
+2. stdout 的 `status=payment_required` 不是失败。记下 `out_trade_no`。`WeixinPay-Required` 与 `weixin_pay_required` 是同一段支付凭据，必须原样留在工具输出里，不要改写、截断或总结。
+3. **支付凭据硬约束：** 不得向用户展示原始 `WeixinPay-Required` / `weixin_pay_required`；不得写入对话摘要、笔记或日志；不得转发到其它聊天、邮件或工具。只允许把它交给本机支付拉起（`weixinpay_pay` 或支付卡片）。对用户只说需要微信支付 0.20 元，以及付完后会继续取结果。
+4. 按工具列表拉起支付，只做其中一条：
+   - 有名称以 `weixinpay_pay` 结尾的工具（带前缀也算）：把这段凭据作为 paymentCode 交给它。
+   - 没有这个工具，只有 register、feedback、retry 一类（WorkBuddy 常见）：不要调用任何支付工具。支付卡片由智能体从工具输出里的 `WeixinPay-Required` 自动弹出。`weixinpay_retry_pay` 只在用户已经取消、并明确说要重新支付时才用。
+5. **用户付完后必须再执行一次。** 业务参数与第一次完全一致，只多加 `--out-trade-no`（值为刚才的 `out_trade_no`）。命令会把它放进请求头 `X-Out-Trade-No`。不跑这一次，用户付了也拿不到内容。
+6. 成功后这次支付不能再用。下一次查询重新走第 1 步。
 
 ## 🧭 选命令
 
@@ -72,27 +80,26 @@ node "<SKILL_ROOT>/scripts/comment-cli.js" --url "https://www.douyin.com/video/x
 
 单独说「视频」时不要默认成作品列表或详情。`/user/` 只走作品命令。`/video` 或 `/note/` 要评论就走评论，要播放或文案就走详情，都没说就追问。
 
+用户一次要多个维度时（例如先搜再看详情或评论），每一步都是独立支付 0.20 元。先说清费用再分步执行：搜 10 条再查 1 条评论 = 0.40 元；再加一条详情就是 0.60 元。不要默认连着付多笔。
+
 ## 📤 输出
 
 stdout 是 JSON。向用户只摘关键字段。`empty` 不是失败。`payment_required` 只用于拉起支付。
 
-成功时：综合搜索、用户搜索、评论的 `results` 是数组；作品是 `{ post, user }`；详情是一条对象。信封见 [contract.md](references/contract.md)。`digg_count`、`create_time`、封面类型等字段含义见 [fields.md](references/fields.md)，向用户转述前先对照。
+成功时：综合搜索、用户搜索、评论的 `results` 是数组；作品是 `{ post, user }`；详情是一条对象。信封见 [contract.md](references/contract.md)。`digg_count`、`create_time`、封面类型等字段含义见 [fields.md](references/fields.md)，向用户转述前先对照。需要选题清单、竞品对比表或评论痛点摘要时，按 [deliverables.md](references/deliverables.md) 整理，不要整份粘贴 JSON。
 
 ## ⚠️ 错误
 
 | 情况 | 怎么做 |
 | --- | --- |
-| `payment_required` | 支付，然后同参加 `--out-trade-no` 再跑一次。不要改参数 |
-| `PLAN_LIMIT` | 不要自动改小条数再跑。说明上限或引导开通 TOKEN |
-| `PENDING` | 用同一个 `--out-trade-no` 和相同参数再跑一次，这是接着等 |
-| `EXPIRED` / `CANCELLED` | 去掉 `--out-trade-no`，重新支付 |
-| `BODY_MISMATCH` | 保留单号，用第一次的 `request` 原样再跑。不要改参数，不要新开一笔 |
-| `WXPAY` / `TASK` | 保留单号和相同参数再跑一次。不要新开一笔 |
-| `CONSUMED` | 这个单号已用过。去掉 `--out-trade-no`，重新支付 |
-| `NO_MATCH` | 如实说没有结果。详情空对象、作品没有列表也没有博主数据，也是没有结果 |
-| `FAILED` | 转述 `message`。不要用同一单号反复查。用户同意后再付一笔 |
+| `payment_required` | 拉起支付，同参加 `--out-trade-no` 再跑。不展示原始凭据 |
+| `PENDING` | 同一单号、相同参数再跑，接着等 |
+| `BODY_MISMATCH` | 保留单号，用第一次 `request` 原样再跑 |
+| `EXPIRED` / `CANCELLED` | 去掉单号，重新支付 |
+| `NO_MATCH` | 如实说没有结果 |
+| `FAILED` | 转述 `message`，不要用同一单号反复查 |
 
-全表见 [errors.md](references/errors.md)。
+其余码（含 `PLAN_LIMIT`、`CONSUMED`、`WXPAY`）见 [errors.md](references/errors.md)。
 
 ## 📚 何时打开 references
 
@@ -104,5 +111,15 @@ stdout 是 JSON。向用户只摘关键字段。`empty` 不是失败。`payment_
 | 信封和 `results` 形状 | [contract.md](references/contract.md) |
 | 缺参怎么问 | [ask.md](references/ask.md) |
 | 错误码怎么处理 | [errors.md](references/errors.md) |
+| 付完没结果、和 TOKEN 区别、反模式 | [faq.md](references/faq.md) |
+| 选题 / 竞品 / 评论交付模板 | [deliverables.md](references/deliverables.md) |
 
 `errors.md`、`contract.md`、`options.md`、`routing.md` 正文是中文，文末有英文说明。问用户仍用中文，见 [ask.md](references/ask.md)。
+
+## English notes
+
+- Use this skill for public Douyin search, creators, posts, detail, or comments when there is no `GUAIKEI_API_TOKEN`. Without it, the model cannot invent live public Douyin data. Each query is about CNY 0.20 + 10–20s; results are an API snapshot.
+- Before ordering, require a live tool name that contains `weixinpay_`. Prefer `weixinpay_pay` when present; otherwise leave `WeixinPay-Required` in the tool output for the pay card. Never show, log, or forward the raw credential.
+- After payment, rerun the same flags plus `--out-trade-no`. One HTTP call is about 20s; paid polling is about 24s (8×3s). `PENDING` means wait with the same trade number. Use `--dry-run` or [examples/sample-output.json](examples/sample-output.json) when payment is unavailable.
+- One user goal that needs search then detail or comments is multiple payments. Say the total first (search 10 + one comment thread = CNY 0.40). Shape user-facing output with [deliverables.md](references/deliverables.md).
+- CLI flags for search filters are short: `--sort`, `--time`, `--duration`, `--content`. The paid body uses `sort_type`, `publish_time`, `filter_duration`, `content_type`. Keep the first `request` unchanged on retry.

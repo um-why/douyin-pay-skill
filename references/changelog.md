@@ -2,9 +2,10 @@
 
 ## 1.0.0
 
-- 五个命令：综合搜索、用户搜索、博主作品、作品详情、评论。每次 0.20 元，微信支付后只够这一次查询。
-- 关键词、链接、枚举和条数在发起支付前校验。不合法返回 `INVALID_ARGS` 或 `PLAN_LIMIT`，不会先下单。
-- 支付和任务查询把 `EXPIRED`、`CANCELLED`、`BODY_MISMATCH`、`WXPAY`、`PENDING`、`FAILED`、`NO_MATCH` 等码交到 stdout，调用方按码决定重试或重新支付。
-- 详情没有任何有效字段，或作品既没有列表也没有博主数据，记为 `NO_MATCH`。作品结果里的 `error` 记为 `FAILED`。
-- 标题和检索文案与全量抖音技能对齐，并标明按次付费。已有 `GUAIKEI_API_TOKEN` 时仍用全量技能。
-- 下单前检查智能体是否有微信支付工具；没有则不要执行命令。付完后必须用相同业务参数加上 `--out-trade-no` 再执行一次。
+- 五个命令：综合搜索、用户搜索、博主作品、作品详情、评论。每次 0.20 元（约 10–20 秒），微信支付后只够这一次；多步（如搜 10 条再查评论）需分别付费并先说明总价。无需 API Key / 登录 / `GUAIKEI_API_TOKEN`；已有 TOKEN 全量技能时不用本技能。
+- 仅读公开数据，唯一外联 `https://www.guaikei.com`。结果为接口当次快照；不采集私信或非公开联系方式。支付、幂等与退款说明见 `SECURITY.md`。
+- 支付前校验关键词、链接、枚举与条数；不合法返回 `INVALID_ARGS` / `PLAN_LIMIT`，不下单。作品只收主页、短链或 sec_uid；详情与评论只收视频、图文、短链或 aweme_id；分享文案会先抽出链接。CLI 短参（`--sort` 等）对应支付正文长字段（`sort_type` 等）。
+- 下单前须有微信支付能力。待支付输出含 `WeixinPay-Required`：有 `weixinpay_pay` 才交给它，否则留给支付卡片。付完后用相同参数加 `--out-trade-no` 再跑；同一单号不可复用。
+- 付完后轮询最多 8×3 秒；5xx 自动再试一次。stdout 带出 `PENDING`、`EXPIRED`、`CANCELLED`、`BODY_MISMATCH`、`NO_MATCH`、`FAILED`、`AUTH_ERROR`、`RATE_LIMITED`、`WXPAY` 等码及可选 `request_id`，按码重试或重新支付。空详情/空作品记 `NO_MATCH`；作品结果含 `error` 记 `FAILED`。
+- 支持 `--dry-run`（只校验并打印 `request`）与 `examples/sample-output.json` 样例信封。交付可整理为选题清单、竞品对比、评论痛点摘要（`references/deliverables.md`）；常见问题见 `references/faq.md`。
+- 附参数 JSON Schema（`assets/`）、`npm run validate`（版本三处一致 + 语法检查 + 单测）。
