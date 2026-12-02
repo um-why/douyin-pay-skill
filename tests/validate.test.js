@@ -74,16 +74,23 @@ const detailSpec = {
 
 const userSearchSpec = {
   action: "user_search",
-  limitText: "付费版用户搜索最多 30 条。",
+  limitText: "付费版用户搜索最多 20 条。",
   required: ["keyword"],
-  numbers: ["limit"],
+  numbers: ["fans", "type", "limit"],
   rules: {
     keyword: { kind: "string", label: "关键词", minRunes: 1, maxRunes: 50 },
-    limit: { kind: "int", flag: "--limit", min: 1, max: 30, planLimit: true },
+    fans: { kind: "int", flag: "--fans", oneOf: [0, 1, 2, 3, 4, 5] },
+    type: { kind: "int", flag: "--type", oneOf: [0, 1, 2, 3] },
+    limit: { kind: "int", flag: "--limit", min: 1, max: 20, planLimit: true },
   },
-  defaults: { limit: 10, out_trade_no: "" },
+  defaults: { fans: 0, type: 0, limit: 10, out_trade_no: "" },
   body(values) {
-    return { keyword: values.keyword, limit: values.limit };
+    return {
+      keyword: values.keyword,
+      fans: values.fans,
+      type: values.type,
+      limit: values.limit,
+    };
   },
 };
 
@@ -300,8 +307,21 @@ describe("backend contract", () => {
 
     const users = buildPayload(userSearchSpec, { ...userSearchSpec.defaults, keyword: "达人" });
     assert.equal(users.payload.action, "user_search");
-    assert.equal(users.payload.fans, undefined);
-    assert.equal(users.payload.type, undefined);
+    assert.equal(users.payload.fans, 0);
+    assert.equal(users.payload.type, 0);
+    const usersFiltered = buildPayload(userSearchSpec, {
+      ...userSearchSpec.defaults,
+      keyword: "达人",
+      fans: 3,
+      type: 2,
+    });
+    assert.equal(usersFiltered.payload.fans, 3);
+    assert.equal(usersFiltered.payload.type, 2);
+    assert.equal(
+      buildPayload(userSearchSpec, { ...userSearchSpec.defaults, keyword: "达人", fans: 9 }).error
+        .code,
+      "INVALID_ARGS",
+    );
 
     const post = buildPayload(postSpec, {
       ...postSpec.defaults,

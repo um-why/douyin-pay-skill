@@ -37,13 +37,16 @@ node "<SKILL_ROOT>/scripts/search-cli.js" --keyword "AI 教程" --sort 2 --time 
 | 参数 | 作用 | 可选值 | 必填 | 默认 |
 | --- | --- | --- | --- | --- |
 | `--keyword` | 关键词 | 1–50 个字符 | 是 | |
-| `--limit` | 条数 | 1–30 | 否 | 10 |
+| `--fans` | 粉丝量筛选 | 0 不限；1=1000以下；2=1000-1w；3=1w-10w；4=10w-100w；5=100w以上 | 否 | 0 |
+| `--type` | 认证类型筛选 | 0 不限；1 普通用户；2 企业认证；3 个人认证 | 否 | 0 |
+| `--limit` | 条数 | 1–20 | 否 | 10 |
 | `--out-trade-no` | 已支付单号 | 支付完成后的同一次查询 | 否 | |
 | `--help` | 帮助 | | 否 | |
 
 ```bash
 node "<SKILL_ROOT>/scripts/user-search-cli.js" --keyword "AI"
 node "<SKILL_ROOT>/scripts/user-search-cli.js" --keyword "美妆达人" --limit 20
+node "<SKILL_ROOT>/scripts/user-search-cli.js" --keyword "AI" --fans 3 --type 2 --limit 10
 ```
 
 成功时 `results` 是用户数组。字段含义见 [fields.md](fields.md)。衔接作品列表时用 `https://www.douyin.com/user/{sec_uid}` 作为 `post-cli.js` 的 `--url`。
@@ -111,7 +114,7 @@ Use the short CLI flags above. The paid JSON body uses long names (`sort_type`, 
 | `--time` | `0` any time, `1` last day, `7` last 7 days, `180` last 180 days. Default `0`. |
 | `--duration` | `0` any, `1` under 1 minute, `2` 1–5 minutes, `3` over 5 minutes. Default `0`. |
 | `--content` | `0` any, `1` video, `2` image post. Default `0`. |
-| `--limit` | Search and user search: integer 1–30, default 10. Posts: 0–30, default 10; `0` returns the profile only. Comments: 1–50, default 20. Detail has no limit. |
+| `--limit` | Search: integer 1–30, default 10. User search: 1–20, default 10. Posts: 0–30, default 10; `0` returns the profile only. Comments: 1–50, default 20. Detail has no limit. |
 | `--out-trade-no` | Trade number from the payment envelope. Same query only. |
 | `--dry-run` | Validate flags and print `request` only. No payment. |
 

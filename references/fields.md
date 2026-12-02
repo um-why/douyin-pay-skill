@@ -48,16 +48,24 @@
 
 ## 用户搜索
 
-`results` 是用户数组。
+`results` 是用户数组。空字符串和数字 0 可能不出现。
 
 | 字段 | 类型 | 含义 |
 | --- | --- | --- |
 | `sec_uid` | string | 用户 sec_uid。拼主页后交给作品命令 |
+| `uid` | string | 用户 UID |
+| `unique_id` | string | 抖音号 |
 | `nickname` | string | 昵称 |
 | `avatar` | string | 头像 URL |
 | `fans` | number | 粉丝数 |
 | `like` | number | 获赞数 |
 | `publish_cnt` | number | 作品数 |
+| `gender` | number | 性别（上游数值） |
+| `verification_type` | number | 认证类型（上游数值） |
+| `enterprise_verify_reason` | string | 企业 / 商家认证文案 |
+| `custom_verify` | string | 个人认证文案 |
+| `live_status` | number | 直播状态，1 表示开播中 |
+| `room_id` | string | 直播间 ID |
 
 ## 博主作品
 

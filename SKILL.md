@@ -4,7 +4,7 @@ slug: douyin-pay
 displayName: 抖音公开数据按次查询
 description: "按次查询抖音公开数据：关键词搜视频/图文、找用户达人、拉博主作品、看作品详情与评论。适合没有 API TOKEN、只要偶发实时公开数据的用户；每次 0.20 元微信支付，无需注册登录、无需 API Key。触发场景：抖音数据分析、抖音数据采集、爆款选题、对标账号、评论区洞察、竞品监控、舆情监听；Douyin search、Douyin competitor analysis、social listening、pay per query。不要用于小红书、快手、B站、微博、公众号；已有 GUAIKEI_API_TOKEN 的全量抖音技能时不要用本技能。"
 description_en: "Pay-per-query public Douyin data: keyword search for videos/image posts, find creators, list a creator's posts, read one post's details or comments. For users without an API token who need occasional live public data; CNY 0.20 per query via WeChat Pay; no signup, login, or API key. Triggers: 抖音数据分析 / 抖音数据采集 / 爆款选题 / 对标账号 / 评论区洞察 / 竞品监控 / 舆情监听; Douyin search / Douyin competitor analysis / social listening / pay per query. Do not use for 小红书 / 快手 / B站 / 微博 / 公众号, or when a GUAIKEI_API_TOKEN full-access Douyin skill is already available."
-version: 1.0.1
+version: 1.0.2
 summary: 微信支付 0.2 元/次，查抖音公开数据，无需 API Key、无需注册登录
 requires:
   - network
@@ -33,7 +33,7 @@ metadata:
 5. 一次只跑一条命令，等它自己结束。对用户 upfront 说明：**一次查询 = 0.20 元 + 约 10–20 秒**。单次 HTTP 最多约 20 秒；付完后内部轮询最多 8 次、每次间隔 3 秒（约 24 秒，多数更快返回）。遇到 `PENDING`、超时或网络失败时，用同一 `--out-trade-no` 和相同参数再跑一次，不要新开一笔。未退出前不要再开一条相同命令。
 6. Windows 含空格或中文的参数用双引号。引号拆坏时用 `--json-args`。
 
-条数上限：综合搜索、用户搜索、作品最多 30；评论最多 50；详情只有一条。作品可以是 0，表示只看博主数据；其它命令至少 1 条。超过上限不要改成上限后偷偷执行，直接告诉用户到 https://www.guaikei.com 用手机号注册并开通 TOKEN。小数、负数和非法枚举同样不要改完自动再跑。
+条数上限：综合搜索、作品最多 30；用户搜索最多 20；评论最多 50；详情只有一条。作品可以是 0，表示只看博主数据；其它命令至少 1 条。超过上限不要改成上限后偷偷执行，直接告诉用户到 https://www.guaikei.com 用手机号注册并开通 TOKEN。小数、负数和非法枚举同样不要改完自动再跑。
 
 ## 💳 支付（X402 / SkillHub Pay）
 
@@ -57,7 +57,7 @@ curl -i -X POST "https://www.guaikei.com/skillpay/invoke" \
   -H "Content-Type: application/json" \
   -d '{
     "skill_id": "douyin-pay",
-    "skill_version": "1.0.1",
+    "skill_version": "1.0.2",
     "action": "search",
     "keyword": "AI 教程",
     "sort_type": "1",
@@ -91,7 +91,7 @@ curl -i -X POST "https://www.guaikei.com/skillpay/invoke" \
   -H "X-Out-Trade-No: <out_trade_no>" \
   -d '{
     "skill_id": "douyin-pay",
-    "skill_version": "1.0.1",
+    "skill_version": "1.0.2",
     "action": "search",
     "keyword": "AI 教程",
     "sort_type": "1",
@@ -165,7 +165,7 @@ node "<SKILL_ROOT>/scripts/search-cli.js" --keyword "AI 教程" --sort 1 --limit
 | 用户要什么 | 命令 | 最少要有 |
 | --- | --- | --- |
 | 搜视频或图文 | `scripts/search-cli.js` | `--keyword` |
-| 搜用户或达人 | `scripts/user-search-cli.js` | `--keyword` |
+| 搜用户或达人 | `scripts/user-search-cli.js` | `--keyword`；可选 `--fans` / `--type` |
 | 某个账号的作品 | `scripts/post-cli.js` | `--url` 主页链接或 sec_uid |
 | 一条作品的详情、播放、文案 | `scripts/detail-cli.js` | `--url` 作品链接或 aweme_id |
 | 一条作品的评论 | `scripts/comment-cli.js` | `--url` 作品链接或 aweme_id |

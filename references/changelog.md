@@ -1,5 +1,11 @@
 # 抖音按次付费 (Douyin Pay-per-Query) 更新日志
 
+## 1.0.2
+
+- 用户搜索开放筛选：`--fans`（0–5）与 `--type`（0–3），写入支付正文并透传后端；非法枚举支付前 `INVALID_ARGS`。
+- 用户搜索出参对齐后端：补充 `uid`、`unique_id`、`gender`、认证与直播相关字段（见 `fields.md`）。
+- 用户搜索条数上限调整为 20（综合搜索/作品仍为 30）。
+
 ## 1.0.1
 
 - SkillHub 发版：`SKILL.md` 补齐完整 **X402** 付费改造链路与明确支付请求示例（首次 `POST /skillpay/invoke` → HTTP 402 + `WeixinPay-Required`；付完同 Body + Header `X-Out-Trade-No` 重试；CLI `--out-trade-no` 映射），满足平台「升级为 Pay Skill」审核。

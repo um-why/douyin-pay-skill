@@ -9,6 +9,8 @@ const JSON_ARG_KEYS = new Set([
   "time",
   "duration",
   "content",
+  "fans",
+  "type",
   "limit",
   "sort_type",
   "publish_time",
