@@ -2,9 +2,9 @@
 name: douyin-pay
 slug: douyin-pay
 displayName: 抖音公开数据按次查询
-description: "按次查询抖音公开数据：关键词搜视频/图文、找用户达人、拉博主作品、看作品详情与评论。适合没有 API TOKEN、只要偶发实时公开数据的用户；每次 0.20 元微信支付，无需注册登录、无需 API Key。触发场景：抖音数据分析、抖音数据采集、爆款选题、对标账号、评论区洞察、竞品监控、舆情监听；Douyin search、Douyin competitor analysis、social listening、pay per query。不要用于小红书、快手、B站、微博、公众号；已有 GUAIKEI_API_TOKEN 的全量抖音技能时不要用本技能。"
-description_en: "Pay-per-query public Douyin data: keyword search for videos/image posts, find creators, list a creator's posts, read one post's details or comments. For users without an API token who need occasional live public data; CNY 0.20 per query via WeChat Pay; no signup, login, or API key. Triggers: 抖音数据分析 / 抖音数据采集 / 爆款选题 / 对标账号 / 评论区洞察 / 竞品监控 / 舆情监听; Douyin search / Douyin competitor analysis / social listening / pay per query. Do not use for 小红书 / 快手 / B站 / 微博 / 公众号, or when a GUAIKEI_API_TOKEN full-access Douyin skill is already available."
-version: 1.0.2
+description: "按次查询抖音公开数据：关键词搜视频/图文、找用户达人、看热榜、拉博主作品、看作品详情与评论。适合没有 API TOKEN、只要偶发实时公开数据的用户；每次 0.20 元微信支付，无需注册登录、无需 API Key。触发场景：抖音数据分析、抖音数据采集、爆款选题、对标账号、热搜热榜、评论区洞察、竞品监控、舆情监听；Douyin search、Douyin hot、Douyin competitor analysis、social listening、pay per query。不要用于小红书、快手、B站、微博、公众号；已有 GUAIKEI_API_TOKEN 的全量抖音技能时不要用本技能。"
+description_en: "Pay-per-query public Douyin data: keyword search for videos/image posts, find creators, read hot charts, list a creator's posts, read one post's details or comments. For users without an API token who need occasional live public data; CNY 0.20 per query via WeChat Pay; no signup, login, or API key. Triggers: 抖音数据分析 / 抖音数据采集 / 爆款选题 / 对标账号 / 热搜热榜 / 评论区洞察 / 竞品监控 / 舆情监听; Douyin search / Douyin hot / Douyin competitor analysis / social listening / pay per query. Do not use for 小红书 / 快手 / B站 / 微博 / 公众号, or when a GUAIKEI_API_TOKEN full-access Douyin skill is already available."
+version: 1.0.3
 summary: 微信支付 0.2 元/次，查抖音公开数据，无需 API Key、无需注册登录
 requires:
   - network
@@ -22,7 +22,7 @@ metadata:
 
 # 🚀 抖音关键词搜索、竞品分析与舆情监控工具（按次 0.2 元 / Douyin Pay-per-Query）
 
-公开数据只读。五个命令：综合搜索、用户搜索、博主作品、作品详情、评论。**不装本技能，模型无法凭空生成实时抖音公开数据**；每次查询 0.20 元 + 约 10–20 秒（含支付后取数），付完只够这一次。返回的是接口当次快照，时效性以接口为准。不登录、不发布、不点赞、不私信。不采集私信、手机号、微信号等非公开联系方式；结果里没有的字段不要编造。
+公开数据只读。六个命令：综合搜索、用户搜索、热榜、博主作品、作品详情、评论。**不装本技能，模型无法凭空生成实时抖音公开数据**；每次查询 0.20 元 + 约 10–20 秒（含支付后取数），付完只够这一次。返回的是接口当次快照，时效性以接口为准。不登录、不发布、不点赞、不私信。不采集私信、手机号、微信号等非公开联系方式；结果里没有的字段不要编造。
 
 ## ⚡ 执行
 
@@ -57,7 +57,7 @@ curl -i -X POST "https://www.guaikei.com/skillpay/invoke" \
   -H "Content-Type: application/json" \
   -d '{
     "skill_id": "douyin-pay",
-    "skill_version": "1.0.2",
+    "skill_version": "1.0.3",
     "action": "search",
     "keyword": "AI 教程",
     "sort_type": "1",
@@ -91,7 +91,7 @@ curl -i -X POST "https://www.guaikei.com/skillpay/invoke" \
   -H "X-Out-Trade-No: <out_trade_no>" \
   -d '{
     "skill_id": "douyin-pay",
-    "skill_version": "1.0.2",
+    "skill_version": "1.0.3",
     "action": "search",
     "keyword": "AI 教程",
     "sort_type": "1",
@@ -137,7 +137,7 @@ stdout 示例（`status=payment_required` **不是失败**）：
 node "<SKILL_ROOT>/scripts/search-cli.js" --keyword "AI 教程" --sort 1 --limit 10 --out-trade-no "<out_trade_no>"
 ```
 
-其它 action（`user_search` / `post` / `detail` / `comment`）同一 X402 契约：首次无单号 → 402/`payment_required` → 付完带 `X-Out-Trade-No` / `--out-trade-no` 重试。
+其它 action（`user_search` / `hot` / `post` / `detail` / `comment`）同一 X402 契约：首次无单号 → 402/`payment_required` → 付完带 `X-Out-Trade-No` / `--out-trade-no` 重试。
 
 ### 🔍 微信支付能力检查
 
@@ -166,6 +166,7 @@ node "<SKILL_ROOT>/scripts/search-cli.js" --keyword "AI 教程" --sort 1 --limit
 | --- | --- | --- |
 | 搜视频或图文 | `scripts/search-cli.js` | `--keyword` |
 | 搜用户或达人 | `scripts/user-search-cli.js` | `--keyword`；可选 `--fans` / `--type` |
+| 热搜、热榜 | `scripts/hot-cli.js` | 可选 `--category`（默认 `default`） |
 | 某个账号的作品 | `scripts/post-cli.js` | `--url` 主页链接或 sec_uid |
 | 一条作品的详情、播放、文案 | `scripts/detail-cli.js` | `--url` 作品链接或 aweme_id |
 | 一条作品的评论 | `scripts/comment-cli.js` | `--url` 作品链接或 aweme_id |
@@ -173,6 +174,8 @@ node "<SKILL_ROOT>/scripts/search-cli.js" --keyword "AI 教程" --sort 1 --limit
 ```bash
 node "<SKILL_ROOT>/scripts/search-cli.js" --keyword "AI 教程" --sort 1 --limit 10
 node "<SKILL_ROOT>/scripts/user-search-cli.js" --keyword "AI" --limit 20
+node "<SKILL_ROOT>/scripts/hot-cli.js"
+node "<SKILL_ROOT>/scripts/hot-cli.js" --category fun
 node "<SKILL_ROOT>/scripts/post-cli.js" --url "https://www.douyin.com/user/MS4wLjABxxx" --limit 10
 node "<SKILL_ROOT>/scripts/detail-cli.js" --url "https://www.douyin.com/video/xxx"
 node "<SKILL_ROOT>/scripts/comment-cli.js" --url "https://www.douyin.com/video/xxx" --limit 20
@@ -188,7 +191,7 @@ node "<SKILL_ROOT>/scripts/comment-cli.js" --url "https://www.douyin.com/video/x
 
 stdout 是 JSON。向用户只摘关键字段。`empty` 不是失败。`payment_required` 只用于拉起支付。
 
-成功时：综合搜索、用户搜索、评论的 `results` 是数组；作品是 `{ post, user }`；详情是一条对象。信封见 [contract.md](references/contract.md)。`digg_count`、`create_time`、封面类型等字段含义见 [fields.md](references/fields.md)，向用户转述前先对照。需要选题清单、竞品对比表或评论痛点摘要时，按 [deliverables.md](references/deliverables.md) 整理，不要整份粘贴 JSON。
+成功时：综合搜索、用户搜索、热榜、评论的 `results` 是数组；作品是 `{ post, user }`；详情是一条对象。信封见 [contract.md](references/contract.md)。`digg_count`、`create_time`、封面类型等字段含义见 [fields.md](references/fields.md)，向用户转述前先对照。需要选题清单、竞品对比表或评论痛点摘要时，按 [deliverables.md](references/deliverables.md) 整理，不要整份粘贴 JSON。
 
 ## ⚠️ 错误
 

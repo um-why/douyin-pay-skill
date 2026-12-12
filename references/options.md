@@ -51,6 +51,24 @@ node "<SKILL_ROOT>/scripts/user-search-cli.js" --keyword "AI" --fans 3 --type 2 
 
 成功时 `results` 是用户数组。字段含义见 [fields.md](fields.md)。衔接作品列表时用 `https://www.douyin.com/user/{sec_uid}` 作为 `post-cli.js` 的 `--url`。
 
+## 热榜 `hot-cli.js`
+
+按类目取实时热榜。省略 `--category` 为 `default`（热点榜）。显式非法类目支付前失败。
+
+| 参数 | 作用 | 可选值 | 必填 | 默认 |
+| --- | --- | --- | --- | --- |
+| `--category` | 热榜类目 | `default` 热点；`seeding` 种草；`fun` 娱乐；`social` 社会；`challenge` 挑战 | 否 | default |
+| `--out-trade-no` | 已支付单号 | 支付完成后的同一次查询 | 否 | |
+| `--help` | 帮助 | | 否 | |
+
+```bash
+node "<SKILL_ROOT>/scripts/hot-cli.js"
+node "<SKILL_ROOT>/scripts/hot-cli.js" --category fun
+node "<SKILL_ROOT>/scripts/hot-cli.js" --category seeding
+```
+
+成功时 `results` 是热榜数组。字段含义见 [fields.md](fields.md)。支付正文为 `action=hot` + `category`（后端归一为 `dy_hot`）。
+
 ## 博主作品 `post-cli.js`
 
 | 参数 | 作用 | 可选值 | 必填 | 默认 |

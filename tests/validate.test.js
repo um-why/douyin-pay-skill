@@ -94,6 +94,26 @@ const userSearchSpec = {
   },
 };
 
+const hotSpec = {
+  action: "hot",
+  required: [],
+  numbers: [],
+  rules: {
+    category: {
+      kind: "string",
+      label: "热榜类目",
+      flag: "--category",
+      minRunes: 1,
+      maxRunes: 32,
+      oneOf: ["default", "seeding", "fun", "social", "challenge"],
+    },
+  },
+  defaults: { category: "default", out_trade_no: "" },
+  body(values) {
+    return { category: values.category };
+  },
+};
+
 const commentSpec = {
   action: "comment",
   urlKind: "aweme",
@@ -219,6 +239,8 @@ describe("url", () => {
 describe("describeResult", () => {
   it("maps empty arrays to NO_MATCH", () => {
     assert.equal(describeResult("search", []).error_code, "NO_MATCH");
+    assert.equal(describeResult("hot", []).error_code, "NO_MATCH");
+    assert.equal(describeResult("hot", [{ word: "AI" }]).error_code, "OK");
   });
 
   it("maps post error to FAILED", () => {
@@ -305,6 +327,22 @@ describe("backend contract", () => {
       "sort_type",
     ]);
 
+    const hot = buildPayload(hotSpec, { ...hotSpec.defaults });
+    assert.equal(hot.payload.action, "hot");
+    assert.equal(hot.payload.category, "default");
+    assert.deepEqual(Object.keys(hot.payload).sort(), [
+      "action",
+      "category",
+      "skill_id",
+      "skill_version",
+    ]);
+    assert.equal(
+      buildPayload(hotSpec, { ...hotSpec.defaults, category: "nope" }).error.code,
+      "INVALID_ARGS",
+    );
+    const hotFun = buildPayload(hotSpec, { ...hotSpec.defaults, category: "fun" });
+    assert.equal(hotFun.payload.category, "fun");
+
     const users = buildPayload(userSearchSpec, { ...userSearchSpec.defaults, keyword: "达人" });
     assert.equal(users.payload.action, "user_search");
     assert.equal(users.payload.fans, 0);
@@ -344,10 +382,12 @@ describe("backend contract", () => {
 });
 
 describe("cli dry-run", () => {
-  it("covers five commands", () => {
+  it("covers six commands including hot", () => {
     const cases = [
       ["search-cli.js", ["--keyword", "AI", "--sort", "1", "--dry-run"], "search"],
       ["user-search-cli.js", ["--keyword", "AI", "--dry-run"], "user_search"],
+      ["hot-cli.js", ["--dry-run"], "hot"],
+      ["hot-cli.js", ["--category", "seeding", "--dry-run"], "hot"],
       ["post-cli.js", ["--url", "https://www.douyin.com/user/MS4wLjABAAAA", "--limit", "0", "--dry-run"], "post"],
       ["detail-cli.js", ["--url", "https://www.douyin.com/video/7123456789012345678", "--dry-run"], "detail"],
       ["comment-cli.js", ["--url", "https://www.douyin.com/note/7123456789012345678", "--limit", "10", "--dry-run"], "comment"],

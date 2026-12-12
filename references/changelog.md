@@ -1,5 +1,11 @@
 # 抖音按次付费 (Douyin Pay-per-Query) 更新日志
 
+## 1.0.3
+
+- 新增热榜命令 `hot-cli.js`：支付正文 `action=hot` + `category`（`default`/`seeding`/`fun`/`social`/`challenge`）；走同一 X402 下单→轮询链路（后端 `dy_hot`）。
+- 支付前校验类目：显式非法值 `INVALID_ARGS`（不下单）；与 TOKEN 技能一致，不依赖后端静默改写成 default。
+- 成功时 `results` 为数组；字段见 `fields.md`（多为字符串）。
+
 ## 1.0.2
 
 - 用户搜索开放筛选：`--fans`（0–5）与 `--type`（0–3），写入支付正文并透传后端；非法枚举支付前 `INVALID_ARGS`。

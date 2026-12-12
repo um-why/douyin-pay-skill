@@ -11,6 +11,7 @@ const JSON_ARG_KEYS = new Set([
   "content",
   "fans",
   "type",
+  "category",
   "limit",
   "sort_type",
   "publish_time",
@@ -90,8 +91,12 @@ function validatePayload(spec, payload) {
         return { code: "INVALID_ARGS", message: `${rule.label}必须是字符串` };
       }
       const count = runeCount(value);
-      if (count < rule.minRunes || count > rule.maxRunes) {
+      if (rule.minRunes != null && rule.maxRunes != null && (count < rule.minRunes || count > rule.maxRunes)) {
         return { code: "INVALID_ARGS", message: `${rule.label}需要 ${rule.minRunes} 到 ${rule.maxRunes} 个字符` };
+      }
+      if (rule.oneOf && !rule.oneOf.includes(value)) {
+        const name = rule.flag || rule.label;
+        return { code: "INVALID_ARGS", message: `${name} 只能是 ${rule.oneOf.join("、")}` };
       }
       continue;
     }
@@ -161,7 +166,7 @@ function describeResult(action, content) {
   if (content == null || (Array.isArray(content) && content.length === 0)) {
     return { status: "empty", error_code: "NO_MATCH", message: "没有匹配结果" };
   }
-  if (action === "search" || action === "user_search" || action === "comment") {
+  if (action === "search" || action === "user_search" || action === "comment" || action === "hot") {
     if (!Array.isArray(content)) {
       return { status: "error", error_code: "API_ERROR", message: "结果格式无法识别" };
     }
@@ -218,6 +223,7 @@ function buildPayload(spec, values) {
   };
   if (typeof payload.keyword === "string") payload.keyword = payload.keyword.trim();
   if (typeof payload.url === "string") payload.url = payload.url.trim();
+  if (typeof payload.category === "string") payload.category = payload.category.trim();
   if (spec.urlKind === "user" || spec.urlKind === "aweme") {
     const parsedUrl = spec.urlKind === "user" ? parseDouyinUser(payload.url) : parseDouyinAweme(payload.url);
     if (!parsedUrl) {

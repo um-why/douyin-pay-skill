@@ -16,6 +16,7 @@ const runtimeScripts = [
   "post-cli.js",
   "detail-cli.js",
   "comment-cli.js",
+  "hot-cli.js",
   "check-version.js",
   "validate.js",
 ];

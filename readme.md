@@ -4,9 +4,9 @@
 
 > **💡一句话价值**：微信付 0.2 元查一次抖音公开数据，直接拿到视频、达人、作品、详情和评论的结构化 JSON。找爆款选题、对标账号、单条播放和评论区原话，不用注册，也不用登录抖音。**不装这个 Skill，助手拿不到实时抖音公开数据**，只能猜或编。
 
-**一句话简介**：抖音公开数据按次付费技能。支持关键词搜索视频与图文、用户/达人搜索、博主作品与粉丝数据、单条作品详情、视频图文评论。每次约 **0.20 元 + 10–20 秒**。不登录、不发布、不点赞、不评论、不私信；不采集私信、手机号、微信号等非公开数据，结果里没有的联系方式不要编造。关键词：抖音搜索、抖音用户搜索、抖音评论、需求挖掘、获客、线索、竞品截流、痛点、播放量、作品详情、博主作品、对标账号、竞品分析、选题挖掘、舆情监控、按次付费、微信支付、douyin search、douyin user search、douyin detail、douyin comments。
+**一句话简介**：抖音公开数据按次付费技能。支持关键词搜索视频与图文、用户/达人搜索、热榜、博主作品与粉丝数据、单条作品详情、视频图文评论。每次约 **0.20 元 + 10–20 秒**。不登录、不发布、不点赞、不评论、不私信；不采集私信、手机号、微信号等非公开数据，结果里没有的联系方式不要编造。关键词：抖音搜索、抖音用户搜索、抖音热榜、抖音评论、需求挖掘、获客、线索、竞品截流、痛点、播放量、作品详情、博主作品、对标账号、竞品分析、选题挖掘、舆情监控、按次付费、微信支付、douyin search、douyin user search、douyin hot、douyin detail、douyin comments。
 
-**当前版本**：`1.0.2`。更新说明见技能包内 `references/changelog.md`。需要 Node.js 18+。反馈与排查到 [抖音数据实时获取工具](https://www.guaikei.com)。
+**当前版本**：`1.0.3`。更新说明见技能包内 `references/changelog.md`。需要 Node.js 18+。反馈与排查到 [抖音数据实时获取工具](https://www.guaikei.com)。
 
 适合先试一条。多步查询先说清总价再执行。
 
@@ -66,6 +66,10 @@ node scripts/search-cli.js --keyword "AI 模型" --sort 2 --time 7 --limit 20
 
 # 找账号
 node scripts/user-search-cli.js --keyword "美妆达人" --limit 20
+
+# 热榜（默认热点榜；可选 --category）
+node scripts/hot-cli.js
+node scripts/hot-cli.js --category fun
 
 # 这个博主最近的作品（主页链接、短链或 sec_uid 都可以）
 node scripts/post-cli.js --url "https://www.douyin.com/user/MS4wLjABxxx" --limit 20
@@ -146,6 +150,7 @@ node scripts/comment-cli.js --url "https://www.douyin.com/video/xxx" --limit 40
 | --- | --- | --- |
 | `scripts/search-cli.js` | `--keyword` | `--sort` `--time` `--duration` `--content` `--limit`（1–30，默认 10） |
 | `scripts/user-search-cli.js` | `--keyword` | `--fans` / `--type`（可选）；`--limit`（1–20，默认 10） |
+| `scripts/hot-cli.js` | | `--category`（可选，默认 `default`） |
 | `scripts/post-cli.js` | `--url` 主页 | `--limit`（0–30，默认 10；0 表示只看博主数据） |
 | `scripts/detail-cli.js` | `--url` 作品 | 无条数，固定一条 |
 | `scripts/comment-cli.js` | `--url` 作品 | `--limit`（1–50，默认 20） |

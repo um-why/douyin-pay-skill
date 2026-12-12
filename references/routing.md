@@ -6,6 +6,8 @@
 | --- | --- | --- |
 | 搜一下 AI 相关的视频 | `search-cli.js --keyword "AI"` | 视频或图文 |
 | 找做 AI 的对标账号 / 搜达人 | `user-search-cli.js --keyword "AI"` | 用户，不是视频 |
+| 今天抖音热搜 / 热点榜 | `hot-cli.js` | 默认 `default` |
+| 娱乐热榜 / 种草榜 | `hot-cli.js --category fun` / `--category seeding` | 类目见 options |
 | 点赞最多 / 最火 | `search-cli.js --keyword "AI" --sort 1` | sort=1 |
 | 最新的，要 20 条 | `--keyword "AI 教程" --sort 2 --limit 20` | sort=2 |
 | 近一周最火 | `--keyword "短视频" --time 7 --sort 1` | 一周 = 7 |
@@ -32,6 +34,8 @@ Ask the user in their language. These rows only map English phrasing to flags. C
 | --- | --- | --- |
 | Search AI videos | `search-cli.js --keyword "AI"` | Video or image posts |
 | Find AI creators / accounts | `user-search-cli.js --keyword "AI"` | People, not videos |
+| Today's Douyin hot chart | `hot-cli.js` | default `default` |
+| Entertainment / seeding chart | `hot-cli.js --category fun` / `--category seeding` | See options |
 | Most liked / hottest | `search-cli.js --keyword "AI" --sort 1` | sort=1 |
 | Latest 20 | `--keyword "AI tutorial" --sort 2 --limit 20` | sort=2 |
 | Hottest from the last 7 days | `--keyword "short video" --time 7 --sort 1` | 7 days = 7 |

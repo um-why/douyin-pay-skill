@@ -58,7 +58,7 @@ stdout 是一份 JSON。向用户只摘关键字段，不要整份粘贴。`empt
 
 | 命令 | 成功时 |
 | --- | --- |
-| 综合搜索、用户搜索、评论 | 数组 |
+| 综合搜索、用户搜索、热榜、评论 | 数组 |
 | 博主作品 | 对象：`{ "post": [], "user": {} }` |
 | 详情 | 一条对象，不是数组，不含评论 |
 
@@ -82,7 +82,7 @@ stdout is one JSON object. Quote a few fields to the user. `empty` is a finished
 - `status=success` and `error_code=OK`: `results` has data.
 - `status=empty` and `error_code=NO_MATCH`: an array is `null` or `[]`. Detail is an object with no usable fields. A creator post result has neither posts nor a profile. Exit code 0.
 - `status=error`: follow `error_code` and `message`. When a creator fetch fails, `message` is the result `error`, `error_code` is `FAILED`, and `results` still holds the object.
-- Search, user search, and comments: `results` is an array. Creator posts: `{ "post": [], "user": {} }`. Detail: one object, no comments.
+- Search, user search, hot charts, and comments: `results` is an array. Creator posts: `{ "post": [], "user": {} }`. Detail: one object, no comments.
 - `request` is the paid body: `skill_id`, `skill_version`, `action`, and the business fields. Price is `amount` `0.20` on the payment envelope. There is no `cost`.
 
 Field names stay as returned. See [fields.md](fields.md). Actions for each code are in [errors.md](errors.md). Tell the user the title or description, author, likes, link, and time. For people, nickname, followers, total likes, and `https://www.douyin.com/user/{sec_uid}`. Quote a few comments. Do not invent phone numbers, WeChat ids, or fields that were not returned.

@@ -4,9 +4,9 @@
 
 > **💡 In one line**: Pay CNY 0.20 with WeChat, once, and get public Douyin data as JSON. Find breakout topics, peer accounts, one video's views and caption, or what the comments say. No signup, and no login to a Douyin account. **Without this skill, the assistant cannot fetch live public Douyin data**—it can only guess.
 
-**About this skill**: Pay-per-query public Douyin data. Keyword search for videos and image posts, account search, a creator's posts and follower counts, one post's detail, and comments. About **CNY 0.20 + 10–20 seconds** each. It does not log in, post, like, comment, or send DMs; it does not collect private messages, phone numbers, WeChat IDs, or other non-public contact data, and it must not invent them. Keywords: Douyin search, Douyin user search, Douyin comments, demand mining, lead generation, competitor research, pain points, views, post detail, creator posts, peer accounts, topic research, public opinion, pay per query, WeChat Pay, douyin search, douyin user search, douyin detail, douyin comments.
+**About this skill**: Pay-per-query public Douyin data. Keyword search for videos and image posts, account search, hot charts, a creator's posts and follower counts, one post's detail, and comments. About **CNY 0.20 + 10–20 seconds** each. It does not log in, post, like, comment, or send DMs; it does not collect private messages, phone numbers, WeChat IDs, or other non-public contact data, and it must not invent them. Keywords: Douyin search, Douyin user search, Douyin comments, demand mining, lead generation, competitor research, pain points, views, post detail, creator posts, peer accounts, topic research, public opinion, pay per query, WeChat Pay, douyin search, douyin user search, douyin detail, douyin comments.
 
-**Version**: `1.0.2`. Changelog: `references/changelog.md` (Chinese). Needs Node.js 18+. Feedback: [Douyin live data tool](https://www.guaikei.com).
+**Version**: `1.0.3`. Changelog: `references/changelog.md` (Chinese). Needs Node.js 18+. Feedback: [Douyin live data tool](https://www.guaikei.com).
 
 Try one query first. For multi-step goals, say the total cost before running.
 
@@ -66,6 +66,10 @@ node scripts/search-cli.js --keyword "AI 模型" --sort 2 --time 7 --limit 20
 
 # Find accounts
 node scripts/user-search-cli.js --keyword "美妆达人" --limit 20
+
+# Hot chart (default board; optional --category)
+node scripts/hot-cli.js
+node scripts/hot-cli.js --category fun
 
 # This creator's recent posts (profile URL, short link, or sec_uid)
 node scripts/post-cli.js --url "https://www.douyin.com/user/MS4wLjABxxx" --limit 20
@@ -143,6 +147,7 @@ This skill only talks to `https://www.guaikei.com` over HTTPS—the **only** out
 | --- | --- | --- |
 | `scripts/search-cli.js` | `--keyword` | `--sort` `--time` `--duration` `--content` `--limit` (1–30, default 10) |
 | `scripts/user-search-cli.js` | `--keyword` | `--fans` / `--type` (optional); `--limit` (1–20, default 10) |
+| `scripts/hot-cli.js` | | `--category` (optional, default `default`) |
 | `scripts/post-cli.js` | `--url` profile | `--limit` (0–30, default 10; 0 is profile counts only) |
 | `scripts/detail-cli.js` | `--url` post | One post, no limit |
 | `scripts/comment-cli.js` | `--url` post | `--limit` (1–50, default 20) |

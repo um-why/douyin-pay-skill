@@ -67,6 +67,23 @@
 | `live_status` | number | 直播状态，1 表示开播中 |
 | `room_id` | string | 直播间 ID |
 
+## 热榜
+
+`results` 是数组。空字符串可能不出现。没有 `author_url` 等补字段。
+
+| 字段 | 类型 | 含义 |
+| --- | --- | --- |
+| `word` | string | 热搜词 / 话题词 |
+| `position` | string | 当前排名 |
+| `hot_value` | string | 热度值 |
+| `label` | string | 角标文案 |
+| `view_count` | string | 浏览量 |
+| `event_time` | string | 上榜 / 事件时间 |
+| `word_cover` | string | 话题封面图 URL |
+| `video_count` | string | 相关视频数 |
+| `discuss_video_count` | string | 讨论视频数 |
+| `max_rank` | string | 历史最高排名 |
+
 ## 博主作品
 
 `results` 是对象 `{ "post": [], "user": {} }`，不是数组。`limit` 为 0 时 `post` 可能为空，博主数据在 `user`，这时仍是成功。`error` 非空时，命令以 `status=error`、`error_code=FAILED` 返回，`message` 就是这句。先转述 `message`，不要把空列表说成「没发过作品」。这笔查询已经完成，不要用同一单号再查。
